@@ -8,18 +8,18 @@
 - **Branch atual e de integração:** `develop`.
 - **Último commit versionado de referência:** `80fd3c07f3dd82a14d01f8e3a555eaa156a87e3c` — reorganização do roadmap; HEAD e referência local `origin/develop` conferidos antes da V3.6.1. O contrato abaixo ainda não possui commit.
 - **Marcos concluídos:** V1, V2, V3.1, V3.2, V3.3 e V3.4.
-- **Sprint atual:** V3.6 — Acesso, Identidade e Onboarding SaaS — **CONSOLIDADA EM TESTE (V3.6.1–V3.6.7)**. V3.6.2-A permanece **PARCIALMENTE COMPROVADA** (T1–T5 não executados). Nenhuma implantação em produção.
+- **Release/Etapa encerrada:** V3.6 — Acesso, Identidade e Onboarding SaaS / **Release 3.0.0 — CONCLUÍDA E ENCERRADA**. V3.6.1–V3.6.7 consolidadas; V3.6.2-A comprovada em integração (T1–T5 aprovados em PostgreSQL real `sistema_gestao_integracao`, 2026-12-01, guarda confirmada); documentação consolidada; testes e homologação manual do ambiente TESTE registrados; `main` e `develop` sincronizadas; tag anotada `3.0.0` publicada; commit da release `faf769f8516120c70f3a92c19c4b87528d5abcb9`. **Não implantada em produção.**
 - **V3.4.1:** CONCLUÍDA E VERSIONADA — contrato e arquitetura.
 - **V3.4.2:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — persistência e integridade.
 - **V3.4.3:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — cadastros e consultas.
 - **V3.4.4:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — ciclo de vida.
 - **V3.4.5:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — acesso associado e primeiro login.
 - **V3.4.6:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — integração final, frontend RH, CE-2 e CE-3; commit `ce0ccdd`.
-- **Versão atual:** V3.5 — CRM — CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA; fechamento documental da V3.5.6 publicado em `origin/develop` no commit `ca5e662`.
-- **Etapa V3.6.2:** Recuperação de Senha e SMTP — V3.6.2-A classificada como **COMPROVADA EM INTEGRAÇÃO** (T1–T5 aprovados em PostgreSQL real `sistema_gestao_integracao`, 2026-12-01, guarda de identidade confirmada). Migrations/estrutura PostgreSQL comprovadas em TESTE; concorrência, replay/reutilização de token e esgotamento/limites comprovados por T1–T5; homologação manual informada pelo responsável registrada como `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`. Não implantada em produção.
+- **V3.5 — CRM:** CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA; fechamento documental da V3.5.6 publicado em `origin/develop` no commit `ca5e662`.
+- **Próximo ciclo:** **PLANEJAMENTO** — nenhum escopo aprovado para implementação; próxima branch/etapa somente após definição, aprovação e encerramento formal da etapa anterior.
 - **V4.0:** apenas backlog futuro, para novo planejamento após conclusão integral da V3.x.
 - **Progresso geral estimado de planejamento:** proposta de recalibração para aproximadamente 85%, sujeita à revisão do responsável, em razão do escopo adicional da V3.6. Os 94% anteriores permanecem como referência histórica; documentar o contrato não representa entrega funcional.
-- **Regras críticas:** backend decide autorização; preservar tenant, RBAC, sessões e cache por empresa; verificar Git antes de trabalhar; mudanças incrementais; nenhuma ação automática em produção; nunca registrar credenciais.
+- **Regras críticas:** backend decide autorização; preservar tenant, RBAC, sessões e cache por empresa; verificar Git antes de trabalhar; mudanças incrementais; **projeto sem produção implantada/autorizada — nenhuma ação/deploy/migração/configuração em produção**; nunca registrar credenciais.
 - **Documento oficial:** `docs/ROADMAP_SGE.md`. Ler também `AGENTS.md` e `DECISIONS.md` antes de implementar.
 
 ## Finalidade e critérios de evidência
@@ -34,31 +34,33 @@ A existência de código ou de um teste não comprova, isoladamente, comportamen
 
 - [x] **CONCLUÍDO:** etapa entregue segundo o histórico oficial, com implementação identificada quando aplicável.
 - [x] **HOMOLOGADO:** validação funcional de encerramento registrada; não significa deploy em produção.
-- [ ] **EM ANDAMENTO:** trabalho iniciado e ainda não encerrado.
-- [ ] **PENDENTE:** etapa não iniciada ou consolidação ainda necessária.
+- [ ] **EM ANDAMENTO / EM EXECUÇÃO:** trabalho iniciado e ainda não encerrado.
+- [ ] **EM PLANEJAMENTO:** escopo em definição/aprovação; nenhuma implementação iniciada.
+- [ ] **BLOQUEADO:** impedimento identificado; requer registro de causa, pendência e ação necessária.
+- [ ] **NÃO INICIADO / PENDENTE:** etapa não iniciada ou sem autorização de execução.
 
 ## Estado Atual
 
 | Campo | Estado atual e referências históricas |
 |---|---|
-| Data da atualização | 2026-09-26 |
+| Data da atualização | 2026-12-02 |
 | Data do fechamento técnico da V3.4.6 (histórico) | 2026-09-09 |
 | Ambiente auditado | Teste: `/opt/sistema-gestao/teste` |
-| Branch atual | `develop` |
+| Branch atual | `main` (sincronizada com `develop`; 4 refs iguais no fechamento da release) |
 | HEAD antes do fechamento V3.4.6 | `db706e24ecd8cd64a7d2ac1a8c16e48b6946e20c` |
 | Assunto do último commit antes do fechamento V3.4.6 (histórico) | `feat(rh): adiciona acesso associado e primeiro login da V3.4.5` |
 | Referências de integração antes do fechamento V3.4.6 (histórico) | `develop` e `origin/develop` em `db706e2` |
-| Versão/marco atual | V3.5 — CRM — CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA; fechamento documental da V3.5.6 publicado em `origin/develop` no commit `ca5e662` |
+| Versão/marco atual | V3.6 — Acesso, Identidade e Onboarding SaaS / **Release 3.0.0 — CONCLUÍDA E ENCERRADA** (tag anotada `3.0.0` publicada; commit `faf769f8516120c70f3a92c19c4b87528d5abcb9`; não implantada em produção) |
 | V3.4.1 | CONCLUÍDA E VERSIONADA |
 | V3.4.2 | CONCLUÍDA, HOMOLOGADA E VERSIONADA |
 | V3.4.3 | CONCLUÍDA, HOMOLOGADA E VERSIONADA |
 | V3.4.4 | CONCLUÍDA, HOMOLOGADA E VERSIONADA |
 | V3.4.5 | CONCLUÍDA, HOMOLOGADA E VERSIONADA |
 | V3.4.6 | CONCLUÍDA, HOMOLOGADA E VERSIONADA; commit `ce0ccdd` publicado em `origin/develop` |
-| Versão atual | V3.5 — CRM — CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA |
-| Etapa em planejamento | V3.6 — Acesso, Identidade e Onboarding SaaS; V3.6.1 aprovada e documentada, sem commit |
-| Referência inicial da V3.6.1 | `develop`, HEAD e `origin/develop` local em `80fd3c07f3dd82a14d01f8e3a555eaa156a87e3c`; working tree inicialmente limpo |
-| Etapa V3.6.2 — regularização documental | Recuperação de Senha e SMTP — V3.6.2-A **COMPROVADA EM INTEGRAÇÃO** (T1–T5 aprovados em PG real, 2026-12-01; não implantada em produção); migrations/estrutura TESTE comprovadas; concorrência/replay/esgotamento com evidência automatizada; homologação manual com evidência documental pendente |
+| V3.5 — CRM | CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA; fechamento documental da V3.5.6 publicado em `origin/develop` no commit `ca5e662` |
+| V3.6 / Release 3.0.0 | **CONCLUÍDA E ENCERRADA** — V3.6.1–V3.6.7 consolidadas; V3.6.2-A comprovada em integração (T1–T5 aprovados, PG real `sistema_gestao_integracao`, 2026-12-01); docs consolidadas; testes e homologação manual TESTE registrados; `main/develop/origin/main/origin/develop` sincronizadas; tag `3.0.0` publicada em `faf769f8516120c70f3a92c19c4b87528d5abcb9`; produção não implantada/autorizada |
+| Próximo ciclo | **PLANEJAMENTO** — escopo a definir e aprovar antes de criar branch ou iniciar implementação |
+| Produção | **Não implantada e não autorizada**; decisão exclusiva do proprietário |
 | Estimativa geral | Aproximadamente 85% propostos para revisão; recalibração de planejamento pelo escopo adicional, sem reduzir entregas históricas nem contabilizar contrato como funcionalidade |
 
 Os relatos abaixo preservam o fechamento técnico de 2026-09-09, anterior à publicação de `ce0ccdd`; não representam pendência atual de versionamento da V3.4.
@@ -87,7 +89,7 @@ Nenhuma alteração de produção foi realizada neste fechamento. O commit e o p
 | Backend | NestJS modular, TypeScript, controllers, services e DTOs |
 | Persistência | Prisma ORM e PostgreSQL; schema e migrations em `backend/prisma` |
 | Teste | `/opt/sistema-gestao/teste`; implementar e homologar primeiro aqui |
-| Produção | `/opt/sistema-gestao/producao`; caminho informado pelo projeto, não auditado nesta tarefa |
+| Produção | `/opt/sistema-gestao/producao`; **não implantada e não autorizada**. Nenhuma ação de produção por iniciativa própria; decisão exclusiva do proprietário. |
 
 ### Estrutura principal confirmada
 
@@ -277,7 +279,7 @@ A sequência V3.x permanece controlada. Em 2026-09-26 foi aprovada pelo respons�
 |---|---|---|
 | [x] CONCLUÍDO / HOMOLOGADO | V3.4 | Gestão de Funcionários (RH) |
 | [x] CONCLUÍDO / HOMOLOGADO | V3.5 | CRM |
-| [x] CONCLUÍDA EM TESTE — CONSOLIDAÇÃO DOCUMENTAL | V3.6 | Acesso, Identidade e Onboarding SaaS; V3.6.1–V3.6.7 integradas e homologadas funcionalmente em TESTE conforme histórico; V3.6.2-A PARCIALMENTE COMPROVADA (T1–T5 pendentes); não implantada em produção |
+| [x] CONCLUÍDA E ENCERRADA / Release 3.0.0 | V3.6 | Acesso, Identidade e Onboarding SaaS; V3.6.1–V3.6.7 consolidadas; V3.6.2-A comprovada em integração (T1–T5 aprovados, PG real, 2026-12-01); docs consolidadas; testes e homologação manual TESTE registrados; `main/develop` sincronizadas; tag `3.0.0` publicada (`faf769f8516120c70f3a92c19c4b87528d5abcb9`); **não implantada em produção** |
 | [ ] PENDENTE | V3.7 | Financeiro Avançado |
 | [ ] PENDENTE | V3.8 | Notificações e Automações |
 | [ ] PENDENTE | V3.9 | Configurações da Empresa |
@@ -1639,7 +1641,21 @@ Ressalvas de organização Git (para consolidação separada):
 - **V3.6.3 a V3.6.7:** entregas integradas e homologadas funcionalmente no ambiente TESTE, conforme histórico do projeto e evidências registradas neste roadmap.
 - **V3.6.2-A:** **COMPROVADA EM INTEGRAÇÃO** para T1–T5 (PostgreSQL real `sistema_gestao_integracao`, 2026-12-01, guarda confirmada). Migrations/estrutura PostgreSQL comprovadas em TESTE; concorrência, replay/reutilização de token e esgotamento/limites comprovados por T1–T5; homologação manual com `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`. T6 (mocks) complementar.
 - **Homologação funcional TESTE pós-atualização (01/12/2026):** o usuário realizou homologação funcional do ambiente TESTE após a atualização controlada de 01/12/2026 e confirmou que o sistema está normal e de acordo com as últimas alterações. Registro de homologação manual informada; não constitui evidência automatizada, não comprova commit exato em artefatos executados além do que foi auditado, e **não declara produção atualizada ou pronta para implantação**.
-- **Situação geral V3.6:** consolidada documentalmente até V3.6.7 em TESTE; pendências remanescentes concentradas na comprovação automatizada T1–T5 da V3.6.2-A, itens A3 pendentes preservados no snapshot A1 (`safety/wip-fechamento-20261201`), e gates de publicação/produção não autorizados nesta consolidação.
+- **Situação geral V3.6 (atualizada em 2026-12-02):** consolidada documentalmente até V3.6.7 em TESTE. O registro anterior de pendências remanescentes (comprovação T1–T5 da V3.6.2-A e itens A3) foi **superado**: T1–T5 aprovados em PostgreSQL real de integração (2026-12-01, guarda confirmada), A3 concluída com decisões individuais registradas, Release 3.0.0 publicada e V3.6 encerrada. Produção permanece não implantada e não autorizada.
+### Encerramento formal — V3.6 / Release 3.0.0 (2026-12-01)
+
+- **Etapa V3.6 / Release 3.0.0: CONCLUÍDA E ENCERRADA.**
+- V3.6.1 até V3.6.7 consolidadas.
+- V3.6.2-A comprovada em integração, com T1–T5 aprovados (PostgreSQL real `sistema_gestao_integracao`, 2026-12-01, guarda de identidade confirmada).
+- Documentação consolidada.
+- Testes e homologação manual do ambiente TESTE registrados.
+- `main` e `develop` sincronizadas (local e remoto).
+- Tag anotada `3.0.0` publicada.
+- Commit da release: `faf769f8516120c70f3a92c19c4b87528d5abcb9`.
+- Produção: **não implantada e não autorizada**.
+
+Não reabrir etapas concluídas sem uma justificativa técnica documentada e autorização expressa.
+
 ### Publicação Git consolidada (D17 — 2026-11-21)
 
 A publicação Git das entregas V3.6.3, V3.6.4, V3.6.6-A, V3.6.6, V3.6.5 e V3.6.7 será feita em
@@ -1657,6 +1673,27 @@ Os status funcionais das versões homologadas em TESTE permanecem inalterados.
 A estimativa anterior era aproximadamente **94%**. A formalização da V3.6 torna explícito trabalho adicional relevante em segurança, persistência, comunicação, onboarding, expiração e homologação, enquanto V3.7–V3.12 e consolidações finais continuam pendentes.
 
 Propõe-se aproximadamente **85%**, sujeito à revisão do responsável. É uma estimativa conservadora de planejamento, não métrica de código, horas ou contagem uniforme de versões; não existe orçamento de esforço detalhado que permita precisão matemática. A documentação do contrato não aumenta o percentual por si só. As entregas concluídas e os percentuais históricos permanecem preservados; o ajuste reconhece o aumento do trabalho restante.
+
+## PRÓXIMO CICLO — PLANEJAMENTO
+
+**Status: EM PLANEJAMENTO (nenhuma implementação iniciada).**
+
+- Release 3.0.0 / V3.6 permanece como marco **CONCLUÍDO E ENCERRADO** (histórico).
+- O próximo escopo deverá ser definido e aprovado pelo proprietário antes de criar branch ou iniciar implementação.
+- Nenhuma funcionalidade ou versão hipotética está em desenvolvimento.
+- Não existe branch de trabalho de próximo ciclo aberta nesta formalização.
+- Antes de iniciar qualquer nova etapa: confirmar leitura das regras (`AGENTS.md`, `DECISIONS.md`, roadmap), confirmar etapa anterior encerrada, confirmar ausência de branch de trabalho pendente, e obter aprovação do escopo/critério de aceite.
+
+### Situação das etapas (visão de controle)
+
+| Item | Situação |
+|---|---|
+| V3.6 / Release 3.0.0 | **CONCLUÍDO E ENCERRADO** |
+| Próximo ciclo (escopo a definir) | **EM PLANEJAMENTO** |
+| Implementação do próximo ciclo | **NÃO INICIADA** (aguarda definição/aprovação) |
+| Produção | **NÃO IMPLANTADA / NÃO AUTORIZADA** |
+
+---
 
 ## V4.0 — Evolução Avançada de RH e Automações
 
@@ -1736,6 +1773,26 @@ Itens pendentes do planejamento oficial, separados das versões. Módulos já en
 
 Essas consolidações foram reafirmadas pelo responsável nesta atualização. Não se convertem automaticamente em novas versões; critérios de aceite e priorização serão registrados quando forem trabalhadas.
 
+## Regras permanentes de governança (obrigatórias)
+
+### Leitura obrigatória das regras
+
+Antes de qualquer implementação, alteração de código, testes que possam modificar dados, criação de branch, integração ou operação Git: ler `AGENTS.md` da raiz e os aplicáveis, ler `DECISIONS.md`, ler este roadmap e identificar a etapa vigente, confirmar que a etapa anterior está encerrada, confirmar que não existe branch de trabalho anterior pendente, e confirmar ambiente/limites de autorização. Se não conseguir ler as regras, interromper e informar. Não presumir que regras de conversas anteriores substituem os arquivos oficiais.
+
+### Ciclo de vida de branches
+
+**É proibido iniciar uma nova branch de trabalho enquanto existir uma branch de trabalho anterior ainda não finalizada.** Toda branch de trabalho deve ter objetivo/escopo/critério de conclusão definidos, ser testada/documentada/verificada, integrada ou descartada com autorização, ter conclusão registrada e referência encerrada. Branches de segurança/históricas só com finalidade documentada. Não contornar etapa incompleta criando outra branch.
+
+### Nenhuma etapa em aberto
+
+Toda etapa deve ter objetivo, escopo, critérios de aceite, implementação, testes/validações, documentação, resultado registrado e situação final explícita. Só concluir quando critérios forem atendidos. Impedimentos devem ser registrados com pendência, motivo, falta e autorização necessária. Não iniciar nova etapa com anterior não encerrada, salvo autorização expressa do proprietário. Não deixar tarefas parcialmente concluídas sem registro.
+
+### Ambientes e produção
+
+**O projeto ainda não possui produção implantada ou autorizada.** TESTE = desenvolvimento/testes/homologação. INTEGRAÇÃO = testes automatizados PostgreSQL real/fixtures isoladas. PRODUÇÃO = não implantada; nenhuma ação por iniciativa própria. A decisão de ir para produção é exclusiva do proprietário e só pode iniciar planejamento quando ele autorizar expressamente. Tag Git não significa implantação em produção. Não declarar sistema disponível/homologado em produção.
+
+---
+
 ## Fluxo oficial de desenvolvimento
 
 1. Trabalhar no ambiente de teste.
@@ -1762,7 +1819,8 @@ Não realizar deploy em produção automaticamente. Em tarefas exclusivamente do
 ## Regras de Git
 
 - `develop` é a branch de integração; verificar a branch real antes de qualquer tarefa.
-- Funcionalidades são desenvolvidas em branches específicas.
+- Funcionalidades são desenvolvidas em branches específicas, com objetivo, escopo e critérios de conclusão definidos antes da implementação.
+- **É proibido iniciar uma nova branch de trabalho enquanto existir uma branch de trabalho anterior ainda não finalizada.** Não contornar etapa incompleta criando outra branch.
 - Evitar `git add .` em fechamento crítico; preferir staging explícito/controlado.
 - Revisar diff e staged diff antes do commit; não incluir trabalho alheio ou artefatos inadvertidamente.
 - Usar Conventional Commits e respeitar Husky/commitlint presentes no projeto.
@@ -1801,11 +1859,7 @@ Não realizar deploy em produção automaticamente. Em tarefas exclusivamente do
 | `frontend/src/app/perfis/` e `frontend/src/components/perfis/` | Implementação da V3.3.6 |
 | Histórico Git | Commits e integrações citados neste documento |
 
-Última entrega funcional: V3.6.7 — Homologação Integrada, concluída e homologada em TESTE em
-15/11/2026 e ainda não publicada. As entregas V3.6.3, V3.6.4, V3.6.6-A, V3.6.6 e V3.6.5 também
-estão concluídas e homologadas em TESTE. A publicação Git será consolidada em um único commit
-(ADR-029), após validação e autorização expressa; a integração PostgreSQL e os E2E permanecem
-gates pendentes. Produção permanece intocada.
+Última entrega funcional publicada: V3.6 — Acesso, Identidade e Onboarding SaaS / **Release 3.0.0 — CONCLUÍDA E ENCERRADA** (tag anotada `3.0.0`, commit `faf769f8516120c70f3a92c19c4b87528d5abcb9`, `main/develop/origin/main/origin/develop` sincronizadas). V3.6.1–V3.6.7 consolidadas; V3.6.2-A comprovada em integração (T1–T5 aprovados em PostgreSQL real, 2026-12-01). Produção **não implantada e não autorizada**. Próximo ciclo em **PLANEJAMENTO**, sem escopo aprovado para implementação.
 
 ## Como atualizar este documento
 

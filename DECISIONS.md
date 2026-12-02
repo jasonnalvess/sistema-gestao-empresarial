@@ -675,6 +675,100 @@ transversais de ingresso/proxy (`frontend/src/proxy.ts`, `frontend/src/lib/ip-in
 
 ---
 
+# ADR-030 — Ciclo de Vida de Branches de Trabalho
+
+## Decisão
+
+**É proibido iniciar uma nova branch de trabalho enquanto existir uma branch de trabalho anterior ainda não finalizada.**
+
+Toda branch criada para desenvolvimento deverá:
+
+1. Ter objetivo e escopo definidos.
+2. Ter critérios de conclusão definidos antes da implementação.
+3. Ser desenvolvida e testada dentro do escopo autorizado.
+4. Ter documentação atualizada.
+5. Passar pelas verificações pertinentes.
+6. Ser integrada à branch de destino autorizada, ou descartada mediante autorização explícita.
+7. Ter sua conclusão registrada.
+8. Ter sua referência encerrada após integração ou descarte autorizado.
+
+Não deixar branches de trabalho abandonadas, esquecidas ou indefinidamente abertas. Branches de segurança e referências históricas só poderão permanecer quando tiverem finalidade documentada, sem serem confundidas com branches de trabalho pendentes. Não criar outra branch para contornar uma etapa incompleta.
+
+## Motivo
+
+Evitar perda de contexto, trabalho paralelo descontrolado, regressões de integração e acúmulo de dívida operacional em Git.
+
+---
+
+# ADR-031 — Nenhuma Etapa em Aberto
+
+## Decisão
+
+Toda etapa de desenvolvimento deverá ter objetivo definido, escopo delimitado, critérios de aceite, implementação, testes e validações pertinentes, documentação atualizada, resultado registrado e situação final explícita.
+
+Uma etapa somente poderá ser declarada concluída quando todos os critérios de aceite forem atendidos. Se existir impedimento, registrar o que está pendente, por que está pendente, o que falta para resolver e qual autorização ou informação é necessária.
+
+Não iniciar uma nova etapa de desenvolvimento enquanto a etapa atual não estiver formalmente encerrada, salvo autorização expressa do proprietário do projeto para uma exceção. **Não deixar tarefas parcialmente concluídas sem registro, responsáveis, critérios e decisão de continuidade.**
+
+## Motivo
+
+Garantir rastreabilidade, previsibilidade e encerramento real das entregas, evitando acúmulo de pendências implícitas.
+
+---
+
+# ADR-032 — Leitura Obrigatória das Regras
+
+## Decisão
+
+Antes de qualquer implementação, alteração de código, testes que possam modificar dados, criação de branch, integração ou operação Git, o agente/desenvolvedor deve:
+
+1. Ler o `AGENTS.md` da raiz.
+2. Ler os `AGENTS.md` aplicáveis ao diretório da tarefa.
+3. Ler `DECISIONS.md`.
+4. Ler o roadmap e identificar a etapa vigente.
+5. Confirmar que a etapa anterior está encerrada.
+6. Confirmar que não existe branch de trabalho anterior pendente.
+7. Confirmar o ambiente e os limites de autorização.
+
+Se não conseguir localizar ou ler as regras, interromper e informar o impedimento. Não presumir que regras de conversas anteriores substituem os arquivos oficiais do projeto. Essas instruções são obrigatórias em todas as futuras sessões do Codex/agente.
+
+## Motivo
+
+Evitar decisões baseadas em contexto incompleto ou memória de conversa, preservando conformidade com as regras oficiais do repositório.
+
+---
+
+# ADR-033 — Produção Não Implantada e Autorização Exclusiva do Proprietário
+
+## Decisão
+
+**O projeto ainda não possui produção implantada ou autorizada.**
+
+Modelo operacional atual:
+
+- **TESTE:** ambiente de desenvolvimento, execução, testes funcionais e homologação manual.
+- **INTEGRAÇÃO:** ambiente destinado aos testes automatizados de integração.
+- **PRODUÇÃO:** ainda não implantada. Não realizar deploy, migração, configuração ou operação de produção por iniciativa própria.
+
+Todo o desenvolvimento e validação atuais devem utilizar a base TESTE, respeitando o uso exclusivo da base de INTEGRAÇÃO para testes automatizados que exigem esse ambiente.
+
+A decisão de colocar o projeto em produção pertence exclusivamente ao proprietário. **Somente quando o proprietário informar expressamente que chegou o momento de preparar e colocar o projeto em produção será permitido iniciar o planejamento dessa transição.**
+
+Até essa autorização expressa:
+
+- Não preparar deploy de produção como parte automática das tarefas.
+- Não conectar ou alterar banco de produção.
+- Não configurar serviços de produção.
+- Não publicar alterações em ambiente produtivo.
+- Não presumir que a publicação de uma tag Git significa implantação em produção.
+- Não declarar o sistema como disponível ou homologado em produção.
+
+## Motivo
+
+Evitar implantação prematura, risco operacional e ambiguidade sobre o estado real do produto. Complementa a ADR-028 sem revogá-la.
+
+---
+
 # Processo para Alteração de uma Decisão
 
 Caso qualquer implementação exija alterar uma decisão registrada neste documento:

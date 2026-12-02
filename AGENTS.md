@@ -115,6 +115,26 @@ Duplicação de código deve ser evitada.
 
 ---
 
+# Leitura Obrigatória das Regras
+
+Antes de qualquer implementação, alteração de código, testes que possam modificar dados, criação de branch, integração ou operação Git:
+
+1. Ler o `AGENTS.md` da raiz.
+2. Ler os `AGENTS.md` aplicáveis ao diretório da tarefa.
+3. Ler `DECISIONS.md`.
+4. Ler o roadmap e identificar a etapa vigente.
+5. Confirmar que a etapa anterior está encerrada.
+6. Confirmar que não existe branch de trabalho anterior pendente.
+7. Confirmar o ambiente e os limites de autorização.
+
+Se não conseguir localizar ou ler as regras, interromper e informar o impedimento.
+
+Não presumir que regras de conversas anteriores substituem os arquivos oficiais do projeto.
+
+Essas instruções são obrigatórias em todas as futuras sessões do Codex/agente.
+
+---
+
 # Fluxo Obrigatório Antes de Implementar
 
 Toda implementação deve seguir obrigatoriamente esta sequência.
@@ -269,13 +289,30 @@ Nunca alterar relacionamentos sem autorização.
 
 O projeto possui três ambientes formais, detalhados na ADR-028:
 
-- TESTE (`/opt/sistema-gestao/teste`, banco `sistema_gestao_teste`): desenvolvimento, testes automatizados sem banco isolado, testes funcionais manuais e homologação funcional oficial, incluindo a homologação integrada final da versão.
-- INTEGRAÇÃO (banco `sistema_gestao_integracao`): testes automatizados que exigem PostgreSQL real e fixtures isoladas; jamais homologação manual; credenciais e permissões isoladas por banco.
-- PRODUÇÃO (`/opt/sistema-gestao/producao`, banco `sistema_gestao_prod`): operação definitiva somente após conclusão do roadmap e autorização expressa; o banco existente não representa produção implantada.
+- **TESTE** (`/opt/sistema-gestao/teste`, banco `sistema_gestao_teste`): ambiente de desenvolvimento, execução, testes automatizados sem banco isolado, testes funcionais manuais e homologação funcional oficial, incluindo a homologação integrada final da versão.
+- **INTEGRAÇÃO** (banco `sistema_gestao_integracao`): ambiente destinado aos testes automatizados que exigem PostgreSQL real e fixtures isoladas; jamais homologação manual; credenciais e permissões isoladas por banco. Não compartilhar dados de homologação funcional com fixtures automatizadas.
+- **PRODUÇÃO** (`/opt/sistema-gestao/producao`, banco `sistema_gestao_prod`): **ainda não implantada e não autorizada**. O banco existente não representa produção implantada.
 
-Não é necessária uma segunda instalação permanente para homologar cada etapa.
+**O projeto ainda não possui produção implantada ou autorizada.**
 
-A antiga estrutura `/opt/sistema-gestao/homologacao` será descontinuada como ambiente permanente de homologação; nada dela pode ser removido sem inventário de preservação aprovado e autorização expressa.
+Todo o desenvolvimento e validação atuais devem utilizar a base TESTE, respeitando o uso exclusivo da base de INTEGRAÇÃO para testes automatizados que exigem esse ambiente.
+
+## Autorização exclusiva do proprietário para produção
+
+A decisão de colocar o projeto em produção pertence exclusivamente ao proprietário.
+
+**Somente quando o proprietário informar expressamente que chegou o momento de preparar e colocar o projeto em produção será permitido iniciar o planejamento dessa transição.**
+
+Até essa autorização expressa:
+
+- Não preparar deploy de produção como parte automática das tarefas.
+- Não conectar ou alterar banco de produção.
+- Não configurar serviços de produção.
+- Não publicar alterações em ambiente produtivo.
+- Não presumir que a publicação de uma tag Git significa implantação em produção.
+- Não declarar o sistema como disponível ou homologado em produção.
+
+Não é necessária uma segunda instalação permanente para homologar cada etapa. A antiga estrutura `/opt/sistema-gestao/homologacao` será descontinuada como ambiente permanente de homologação; nada dela pode ser removido sem inventário de preservação aprovado e autorização expressa.
 
 Homologação em TESTE não significa implantação em PRODUÇÃO.
 
@@ -328,6 +365,57 @@ Não criar novo componente se já existir equivalente.
 Manter padrão visual existente.
 
 Toda nova tela deve ser responsiva.
+
+---
+
+# Ciclo de Vida de Branches
+
+**É proibido iniciar uma nova branch de trabalho enquanto existir uma branch de trabalho anterior ainda não finalizada.**
+
+Toda branch criada para desenvolvimento deverá:
+
+1. Ter objetivo e escopo definidos.
+2. Ter critérios de conclusão definidos antes da implementação.
+3. Ser desenvolvida e testada dentro do escopo autorizado.
+4. Ter documentação atualizada.
+5. Passar pelas verificações pertinentes.
+6. Ser integrada à branch de destino autorizada, ou descartada mediante autorização explícita.
+7. Ter sua conclusão registrada.
+8. Ter sua referência encerrada após integração ou descarte autorizado.
+
+Não deixar branches de trabalho abandonadas, esquecidas ou indefinidamente abertas.
+
+Branches de segurança e referências históricas só poderão permanecer quando tiverem finalidade documentada, sem serem confundidas com branches de trabalho pendentes.
+
+Não criar outra branch para contornar uma etapa incompleta.
+
+---
+
+# Nenhuma Etapa em Aberto
+
+Toda etapa de desenvolvimento deverá ter:
+
+- Objetivo definido.
+- Escopo delimitado.
+- Critérios de aceite.
+- Implementação.
+- Testes e validações pertinentes.
+- Documentação atualizada.
+- Resultado registrado.
+- Situação final explícita.
+
+Uma etapa somente poderá ser declarada concluída quando todos os critérios de aceite forem atendidos.
+
+Se existir impedimento, registrar:
+
+- O que está pendente.
+- Por que está pendente.
+- O que falta para resolver.
+- Qual autorização ou informação é necessária.
+
+Não iniciar uma nova etapa de desenvolvimento enquanto a etapa atual não estiver formalmente encerrada, salvo autorização expressa do proprietário do projeto para uma exceção.
+
+**Não deixar tarefas parcialmente concluídas sem registro, responsáveis, critérios e decisão de continuidade.**
 
 ---
 
