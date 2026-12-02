@@ -72,7 +72,7 @@ Foram adicionados dois modelos ao `schema.prisma`:
 - **Retry limitado**: as quatro operações transacionais usam no máximo três tentativas. Apenas `P2034`, `P2010` com `meta.code = 40001` e `P2010` com `meta.code = 40P01` são considerados conflitos retentáveis; o esgotamento gera `ConflictException('Alteração concorrente. Tente novamente.')`. Erros de validação, autorização e negócio não são convertidos.
 - **SMTP fora da transação**: a reserva acontece antes do envio; o SMTP é chamado uma única vez, fora das transações e fora do retry; promoção e cancelamento têm retry próprio sem reenviar e-mail.
 - **Diagnóstico sem segredos**: falhas de envio, promoção, cancelamento e auditoria deixam de ser silenciosas e são registradas apenas com códigos técnicos (`P2034`, `P2010/40P01`, nome da exceção). Tokens, hashes, senhas, e-mails e credenciais não vão para os logs.
-- **Situação probatória**: os testes unitários usam banco fake e não comprovam, isoladamente, ausência de deadlock real no PostgreSQL. Foram recuperados 43 testes PostgreSQL reais aprovados, com cobertura sobreposta, não suíte dedicada à V3.6.2-A. Concorrência, replay/reutilização de token e esgotamento/limites permanecem como `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`. A homologação manual informada pelo responsável é registrada como `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`; a ausência de evidência automatizada específica não invalida essa homologação.
+- **Situação probatória**: os testes unitários usam banco fake e não comprovam, isoladamente, ausência de deadlock real no PostgreSQL. Foram recuperados 43 testes PostgreSQL reais aprovados, com cobertura sobreposta. **T1–T5 aprovados em PostgreSQL real `sistema_gestao_integracao` (2026-12-01, guarda de identidade confirmada)**: T5 rate limit limiares, T2 replay sequencial, T1 concorrência consumo mesmo token (lock real observado), T3 pendência obsoleta não reativa, T4 esgotamento retry com rollback integral. T6 (mocks) permanece complementar. A homologação manual informada pelo responsável é registrada como `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`.
 - **SMTP**: configuração e teste informados pelo responsável; log automatizado de envio não recuperado nesta auditoria.
 
 ## Registro histórico do procedimento de homologação
@@ -88,6 +88,6 @@ O procedimento originalmente previsto para a V3.6.2 era:
 ## Situação atual da regularização documental
 
 - Etapas 1 a 5: implementadas e homologadas manualmente conforme informação do responsável; migrations aplicadas em TESTE em 2026-11-08 e estrutura confirmada por consulta READ-ONLY.
-- Concorrência, replay/reutilização e limites: evidência automatizada específica pendente; não são declarados integralmente comprovados neste documento.
+- Concorrência, replay/reutilização e limites: **comprovados por T1–T5** em PostgreSQL real de integração (2026-12-01), com guarda de identidade confirmada; T6 mock complementar.
 - SMTP: configurado e testado conforme informação do responsável; registro automatizado de envio não recuperado nesta auditoria.
 - Detalhamento e classificação: relatório aprovado em `/opt/sistema-gestao/recuperacao_consolidacao_v3_6/regularizacao_v362a/`.
