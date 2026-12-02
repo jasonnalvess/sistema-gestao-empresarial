@@ -8,7 +8,7 @@
 - **Branch atual e de integração:** `develop`.
 - **Último commit versionado de referência:** `80fd3c07f3dd82a14d01f8e3a555eaa156a87e3c` — reorganização do roadmap; HEAD e referência local `origin/develop` conferidos antes da V3.6.1. O contrato abaixo ainda não possui commit.
 - **Marcos concluídos:** V1, V2, V3.1, V3.2, V3.3 e V3.4.
-- **Sprint atual:** V3.6 — Acesso, Identidade e Onboarding SaaS — EM ANDAMENTO, somente planejamento documental. V3.6.1: contrato aprovado e documentado, sem commit; nenhuma implementação funcional.
+- **Sprint atual:** V3.6 — Acesso, Identidade e Onboarding SaaS — **CONSOLIDADA EM TESTE (V3.6.1–V3.6.7)**. V3.6.2-A permanece **PARCIALMENTE COMPROVADA** (T1–T5 não executados). Nenhuma implantação em produção.
 - **V3.4.1:** CONCLUÍDA E VERSIONADA — contrato e arquitetura.
 - **V3.4.2:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — persistência e integridade.
 - **V3.4.3:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — cadastros e consultas.
@@ -277,7 +277,7 @@ A sequência V3.x permanece controlada. Em 2026-09-26 foi aprovada pelo respons�
 |---|---|---|
 | [x] CONCLUÍDO / HOMOLOGADO | V3.4 | Gestão de Funcionários (RH) |
 | [x] CONCLUÍDO / HOMOLOGADO | V3.5 | CRM |
-| [ ] EM ANDAMENTO — PLANEJAMENTO | V3.6 | Acesso, Identidade e Onboarding SaaS; V3.6.1 aprovada e documentada, implementação pendente |
+| [x] CONCLUÍDA EM TESTE — CONSOLIDAÇÃO DOCUMENTAL | V3.6 | Acesso, Identidade e Onboarding SaaS; V3.6.1–V3.6.7 integradas e homologadas funcionalmente em TESTE conforme histórico; V3.6.2-A PARCIALMENTE COMPROVADA (T1–T5 pendentes); não implantada em produção |
 | [ ] PENDENTE | V3.7 | Financeiro Avançado |
 | [ ] PENDENTE | V3.8 | Notificações e Automações |
 | [ ] PENDENTE | V3.9 | Configurações da Empresa |
@@ -1314,7 +1314,7 @@ O planejamento incremental abaixo organiza a V3.5 sem ampliar seu objetivo conge
 | V3.5.5 — Frontend e Integração CRM | CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA | Frontend CRM, funil/etapas, oportunidades, movimentação, interações, Agenda, Clientes e Vendas, isolamento multiempresa, responsividade, paginação vazia e regressão consolidada com AT-3 PostgreSQL real; commit `a8d3c4e044e851321ba7ccffc19de6fce95ed5b7` publicado em `origin/develop`. |
 | V3.5.6 — Homologação Final do CRM | CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA | Homologação integrada do CRM, permissões, tenant, integrações, concorrência, filtros, paginação, cache, responsividade e regressão técnica final aprovadas no ambiente de teste; fechamento documental publicado em `origin/develop` no commit `ca5e662`. |
 
-## V3.6 — Acesso, Identidade e Onboarding SaaS — EM ANDAMENTO
+## V3.6 — Acesso, Identidade e Onboarding SaaS — CONSOLIDADA EM TESTE (V3.6.1–V3.6.7)
 
 ### V3.6.1 — Contrato e Arquitetura
 
@@ -1632,6 +1632,14 @@ Ressalvas de organização Git (para consolidação separada):
 - Alterações de diferentes etapas coexistem em arquivos compartilhados.
 - A consolidação Git deverá ser tratada separadamente.
 
+
+### Consolidação documental V3.6.1–V3.6.7 (2026-12-01)
+
+- **Ordem oficial preservada:** V3.6.1 → V3.6.2 → V3.6.3 → V3.6.4 → V3.6.6-A → V3.6.6 → V3.6.5 → V3.6.7.
+- **V3.6.3 a V3.6.7:** entregas integradas e homologadas funcionalmente no ambiente TESTE, conforme histórico do projeto e evidências registradas neste roadmap.
+- **V3.6.2-A:** permanece classificada como **PARCIALMENTE COMPROVADA**. Migrations/estrutura PostgreSQL comprovadas em TESTE; concorrência, replay/reutilização de token e esgotamento/limites com `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`; homologação manual com `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`. Evidências T1–T5 **não executadas/não concluídas**. A ausência de evidência automatizada específica não invalida a homologação manual informada.
+- **Homologação funcional TESTE pós-atualização (01/12/2026):** o usuário realizou homologação funcional do ambiente TESTE após a atualização controlada de 01/12/2026 e confirmou que o sistema está normal e de acordo com as últimas alterações. Registro de homologação manual informada; não constitui evidência automatizada, não comprova commit exato em artefatos executados além do que foi auditado, e **não declara produção atualizada ou pronta para implantação**.
+- **Situação geral V3.6:** consolidada documentalmente até V3.6.7 em TESTE; pendências remanescentes concentradas na comprovação automatizada T1–T5 da V3.6.2-A, itens A3 pendentes preservados no snapshot A1 (`safety/wip-fechamento-20261201`), e gates de publicação/produção não autorizados nesta consolidação.
 ### Publicação Git consolidada (D17 — 2026-11-21)
 
 A publicação Git das entregas V3.6.3, V3.6.4, V3.6.6-A, V3.6.6, V3.6.5 e V3.6.7 será feita em

@@ -2,6 +2,29 @@
 
 Todas as alterações relevantes do Sistema de Gestão Empresarial são documentadas neste arquivo.
 
+## [V3.6 consolidado] - 2026-12-01
+
+### Consolidado (V3.6.1–V3.6.7, ambiente TESTE)
+
+- **V3.6.1 — Contrato e Arquitetura:** contrato aprovado e documentado; invariantes de tenant, RBAC, RH, troca obrigatória e versão; escopo negativo preservado.
+- **V3.6.2 — Recuperação de Senha e SMTP:** fluxo de recuperação seguro, tokens/hash/expiração/uso único, SMTP, rate limit persistido. **V3.6.2-A PARCIALMENTE COMPROVADA**: migrations/estrutura PostgreSQL comprovadas em TESTE; concorrência/replay/reutilização/esgotamento `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`; T1–T5 não executados; homologação manual informada com evidência documental pendente.
+- **V3.6.3 — Administração e Reset de Senha:** reset manual administrativo, senha temporária exibida uma única vez, `trocaSenhaObrigatoria`, incremento `versaoAutorizacao`, invalidação de tokens, auditoria transacional; homologada em TESTE.
+- **V3.6.4 — Trial, Expiração e Bloqueio:** validade comercial/trial, legado preservado, enforcement centralizado, regularização por SUPER_ADMIN; migration `20261111000000_v3_6_4_validade_comercial`; homologada em TESTE.
+- **V3.6.6-A — Páginas administrativas:** `/empresas`, `/modulos`, `/configuracoes`; gating por perfil; tratamento P2002 CNPJ; homologada em TESTE.
+- **V3.6.6 — Landing Page, Identidade Visual e UX Pública:** landing Enterprise Tech, metadata pt-BR, ícone próprio, CTAs públicos; homologada em TESTE.
+- **V3.6.5 — Cadastro Público e Onboarding:** provisionamento transacional, verificação de e-mail, `/cadastro` e `/cadastro/verificar`; migration `20261114000000_v3_6_5_cadastro_publico`; 14 testes integração PostgreSQL real aprovados; homologada em TESTE com ressalvas não bloqueantes registradas.
+- **V3.6.7 — Homologação Integrada:** regressão integrada/homologação funcional em TESTE (15/11/2026), gates G1–G8 aprovados; ressalvas de organização Git registradas para consolidação separada.
+
+### Validação/homologação
+
+- Homologação funcional TESTE pós-atualização controlada de 01/12/2026: **realizada pelo usuário**, que confirmou sistema normal e de acordo com as últimas alterações. Registro manual informado; não substitui evidência automatizada; não declara produção atualizada/pronta.
+
+### Limites
+
+- V3.6.2-A permanece PARCIALMENTE COMPROVADA; T1–T5 pendentes.
+- Nenhuma implantação em produção realizada por esta consolidação.
+- Itens A3 pendentes preservados no snapshot A1 (`safety/wip-fechamento-20261201`).
+
 ## [2.0.0] - 2026-08-05
 
 ### Adicionado
