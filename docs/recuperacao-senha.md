@@ -6,11 +6,7 @@ Implementação do fluxo de recuperação de senha via e-mail com tokens tempor�
 
 ## Configurações de Ambiente (.env)
 
-As seguintes variáveis devem ser configuradas no ambiente correspondente, sem valores versionados:
-
-### Backend
-
-- `BACKEND_PORT`: porta de escuta do backend, consumida em `backend/src/main.ts`. Quando ausente, o código usa o fallback `5101`. O nome `PORT` não é consumido pela aplicação.
+As seguintes variáveis devem ser configuradas no ambiente de teste:
 
 ### SMTP
 
@@ -18,20 +14,12 @@ As seguintes variáveis devem ser configuradas no ambiente correspondente, sem v
 - `SMTP_PORT`: Porta do servidor SMTP.
 - `SMTP_SECURE`: `true` para TLS/SSL, `false` caso contrário.
 - `SMTP_USER`: Nome de usuário para autenticação SMTP.
-- `SMTP_PASSWORD`: Senha para autenticação SMTP (nome consumido por `backend/src/common/services/mail.service.ts`; sem fallback para `SMTP_PASS`).
-- `EMAIL_FROM`: E-mail do remetente (nome consumido como `from`; sem valor versionado).
-
-### Links de e-mail (backend)
-
-- `PUBLIC_APP_URL`: URL base pública usada nos links de recuperação e verificação. Nome consumido por `backend/src/common/services/mail.service.ts`, com validação `http`/`https`; sem valor versionado.
+- `SMTP_PASS`: Senha para autenticação SMTP.
+- `SMTP_FROM`: E-mail do remetente (ex: `suporte@sge.com.br`).
 
 ### Frontend
 
-- `NEXT_PUBLIC_API_URL`: `baseURL` do Axios em `frontend/src/services/api.ts`. Não há fallback nem `.env.example` versionado no frontend. O rewrite `/api/:path*` em `frontend/next.config.ts` encaminha as chamadas ao backend; a origem pública em PRODUÇÃO depende de decisão específica, fora deste escopo.
-
-### Variáveis de teste (não usadas em runtime)
-
-- `INTEGRATION_DATABASE_URL`: usada somente pelas suítes de integração. Não possui fallback para `DATABASE_URL` e não deve ser usada no runtime de produção.
+- `FRONTEND_URL`: URL base do frontend (ex: `https://app.sge.com.br`).
 
 ## Detalhes Técnicos
 
@@ -73,7 +61,7 @@ Foram adicionados dois modelos ao `schema.prisma`:
 - **Cancelamento (Tx3)**: em falha SMTP explícita ou timeout, limpa somente a própria pendência (`pendingRequestId` correspondente). O token ativo anterior permanece válido e uma falha antiga não apaga a pendência de uma solicitação mais recente.
 - **Promoção condicional**: solicitações superadas, expiradas ou canceladas não promovem e não alteram o token ativo.
 - **Limitação sem outbox**: não há atomicidade distribuída entre SMTP e PostgreSQL. Se o processo cair após o aceite SMTP e antes da promoção, a pendência permanece até expirar ou ser substituída e o link recebido pode não ser promovido. O aceite SMTP não garante entrega na caixa postal.
-- **Migration pendente**: a migration aditiva `20261108000000_b16_pending_password_reset_token` foi criada, mas não aplicada. A funcionalidade não está homologada em runtime até a aplicação autorizada das migrations pendentes.
+- **Migrations aplicadas em TESTE**: as migrations aditivas `20261105000000_add_rate_limit_unique` e `20261108000000_b16_pending_password_reset_token` estão presentes no Git e foram aplicadas em `sistema_gestao_teste` em 2026-11-08, confirmadas por consulta READ-ONLY a `_prisma_migrations`. A funcionalidade não foi reimplementada nesta regularização e não foi implantada em produção.
 
 ### 6. Concorrência e Ordem Canônica de Locks (Fase 3D-D)
 
@@ -84,12 +72,22 @@ Foram adicionados dois modelos ao `schema.prisma`:
 - **Retry limitado**: as quatro operações transacionais usam no máximo três tentativas. Apenas `P2034`, `P2010` com `meta.code = 40001` e `P2010` com `meta.code = 40P01` são considerados conflitos retentáveis; o esgotamento gera `ConflictException('Alteração concorrente. Tente novamente.')`. Erros de validação, autorização e negócio não são convertidos.
 - **SMTP fora da transação**: a reserva acontece antes do envio; o SMTP é chamado uma única vez, fora das transações e fora do retry; promoção e cancelamento têm retry próprio sem reenviar e-mail.
 - **Diagnóstico sem segredos**: falhas de envio, promoção, cancelamento e auditoria deixam de ser silenciosas e são registradas apenas com códigos técnicos (`P2034`, `P2010/40P01`, nome da exceção). Tokens, hashes, senhas, e-mails e credenciais não vão para os logs.
-- **Limitação de homologação**: os testes unitários usam banco fake e não comprovam ausência de deadlock real no PostgreSQL. A validação de concorrência depende da aplicação autorizada das migrations pendentes e de testes reais em ambiente de homologação; a V3.6.2 não está homologada.
+- **Situação probatória**: os testes unitários usam banco fake e não comprovam, isoladamente, ausência de deadlock real no PostgreSQL. Foram recuperados 43 testes PostgreSQL reais aprovados, com cobertura sobreposta, não suíte dedicada à V3.6.2-A. Concorrência, replay/reutilização de token e esgotamento/limites permanecem como `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`. A homologação manual informada pelo responsável é registrada como `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`; a ausência de evidência automatizada específica não invalida essa homologação.
+- **SMTP**: configuração e teste informados pelo responsável; log automatizado de envio não recuperado nesta auditoria.
 
-## Procedimento de Homologação (Próxima Etapa)
+## Registro histórico do procedimento de homologação
+
+O procedimento originalmente previsto para a V3.6.2 era:
 
 1. Aplicar, em etapa autorizada, as migrations pendentes `20261105000000_add_rate_limit_unique` e `20261108000000_b16_pending_password_reset_token`.
 2. Configurar as variáveis de ambiente SMTP.
 3. Testar o fluxo: `Esqueci Senha` -> `E-mail` -> `Link` -> `Redefinir Senha`.
 4. Validar o bloqueio por rate limit após 5 tentativas.
 5. Verificar a invalidação do token após o primeiro uso.
+
+## Situação atual da regularização documental
+
+- Etapas 1 a 5: implementadas e homologadas manualmente conforme informação do responsável; migrations aplicadas em TESTE em 2026-11-08 e estrutura confirmada por consulta READ-ONLY.
+- Concorrência, replay/reutilização e limites: evidência automatizada específica pendente; não são declarados integralmente comprovados neste documento.
+- SMTP: configurado e testado conforme informação do responsável; registro automatizado de envio não recuperado nesta auditoria.
+- Detalhamento e classificação: relatório aprovado em `/opt/sistema-gestao/recuperacao_consolidacao_v3_6/regularizacao_v362a/`.

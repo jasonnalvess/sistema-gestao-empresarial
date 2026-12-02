@@ -638,6 +638,43 @@ Homologação em TESTE não significa implantação em PRODUÇÃO.
 
 ---
 
+# ADR-029 — Consolidação Git única das entregas V3.6
+
+## Aprovação e escopo
+
+**APROVADA** — 22/11/2026. Aprovação formal concedida pelo responsável pelo projeto SGE, mediante autorização expressa registrada na D30. Escopo: conteúdo técnico atual da ADR-029, sem alterações. Complementa a ADR-028 (Política de Ambientes) e
+o processo de encerramento da V3.6, sem revogar decisões anteriores e sem alterar os status
+funcionais homologados em TESTE.
+
+## Decisão
+
+As entregas V3.6.3, V3.6.4, V3.6.6-A, V3.6.6, V3.6.5 e V3.6.7 serão publicadas em **um único
+commit de consolidação** do estado auditado, e não pela reconstrução artificial de commits
+históricos individuais.
+
+O estado consolidado é o conjunto de arquivos não ignorados do working tree em 2026-11-21, cujo
+conteúdo é byte-idêntico ao snapshot `r6_v367` (770/770 arquivos), acrescido de três arquivos
+transversais de ingresso/proxy (`frontend/src/proxy.ts`, `frontend/src/lib/ip-ingresso.mjs`,
+`frontend/test/ip-ingresso.test.mjs`) já compilados no build TESTE.
+
+## Limites
+
+- Artefatos acidentais, backups locais, builds, dependências, credenciais e o stash permanecem
+  fora do commit e preservados no disco.
+- A publicação exige validação prévia e autorização expressa; esta ADR não autoriza commit,
+  push ou deploy.
+- A ordem histórica das versões e das migrations (V3.6.4 antes de V3.6.5) permanece registrada.
+- A correspondência com TESTE é comprovada por rebuild idêntico do backend e pelas fontes
+  embutidas no build do frontend; a integração PostgreSQL e os E2E permanecem gates pendentes.
+- Os snapshots r1–r6, os relatórios D14–D17 e o stash são preservados sem sobrescrita.
+
+## Evidências
+
+`relatorios/relatorio_auditoria_consolidacao_unica_d17.md` e os artefatos da D17 em
+`inventario/` e `evidencias/`.
+
+---
+
 # Processo para Alteração de uma Decisão
 
 Caso qualquer implementação exija alterar uma decisão registrada neste documento:
@@ -677,40 +714,3 @@ informando:
 - decisão substituta.
 
 Isso preserva o histórico arquitetural do projeto.
-
-# ADR-029 — Consolidação Git única das entregas V3.6
-
-## Aprovação e escopo
-
-**APROVADA** — 22/11/2026. Aprovação formal concedida pelo responsável pelo projeto SGE, mediante autorização expressa registrada na D30. Escopo: conteúdo técnico atual da ADR-029, sem alterações. Complementa a ADR-028 (Política de Ambientes) e
-o processo de encerramento da V3.6, sem revogar decisões anteriores e sem alterar os status
-funcionais homologados em TESTE.
-
-## Decisão
-
-As entregas V3.6.3, V3.6.4, V3.6.6-A, V3.6.6, V3.6.5 e V3.6.7 serão publicadas em **um único
-commit de consolidação** do estado auditado, e não pela reconstrução artificial de commits
-históricos individuais.
-
-O estado consolidado é o conjunto de arquivos não ignorados do working tree em 2026-11-21, cujo
-conteúdo é byte-idêntico ao snapshot `r6_v367` (770/770 arquivos), acrescido de três arquivos
-transversais de ingresso/proxy (`frontend/src/proxy.ts`, `frontend/src/lib/ip-ingresso.mjs`,
-`frontend/test/ip-ingresso.test.mjs`) já compilados no build TESTE.
-
-## Limites
-
-- Artefatos acidentais, backups locais, builds, dependências, credenciais e o stash permanecem
-  fora do commit e preservados no disco.
-- A publicação exige validação prévia e autorização expressa; esta ADR não autoriza commit,
-  push ou deploy.
-- A ordem histórica das versões e das migrations (V3.6.4 antes de V3.6.5) permanece registrada.
-- A correspondência com TESTE é comprovada por rebuild idêntico do backend e pelas fontes
-  embutidas no build do frontend; a integração PostgreSQL e os E2E permanecem gates pendentes.
-- Os snapshots r1–r6, os relatórios D14–D17 e o stash são preservados sem sobrescrita.
-
-## Evidências
-
-`relatorios/relatorio_auditoria_consolidacao_unica_d17.md` e os artefatos da D17 em
-`inventario/` e `evidencias/`.
-
----

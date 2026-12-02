@@ -16,7 +16,7 @@
 - **V3.4.5:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — acesso associado e primeiro login.
 - **V3.4.6:** CONCLUÍDA, HOMOLOGADA E VERSIONADA — integração final, frontend RH, CE-2 e CE-3; commit `ce0ccdd`.
 - **Versão atual:** V3.5 — CRM — CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA; fechamento documental da V3.5.6 publicado em `origin/develop` no commit `ca5e662`.
-- **Próxima etapa oficial:** V3.6.2 — Recuperação de Senha e SMTP — PENDENTE; não iniciada nesta tarefa.
+- **Etapa V3.6.2:** Recuperação de Senha e SMTP — V3.6.2-A classificada como **PARCIALMENTE COMPROVADA**. Migrations aplicadas e estrutura PostgreSQL comprovadas em TESTE; concorrência, replay/reutilização de token e esgotamento/limites com `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`; homologação manual informada pelo responsável registrada como `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`. A ausência de evidência automatizada específica não invalida a homologação informada. Não implantada em produção.
 - **V4.0:** apenas backlog futuro, para novo planejamento após conclusão integral da V3.x.
 - **Progresso geral estimado de planejamento:** proposta de recalibração para aproximadamente 85%, sujeita à revisão do responsável, em razão do escopo adicional da V3.6. Os 94% anteriores permanecem como referência histórica; documentar o contrato não representa entrega funcional.
 - **Regras críticas:** backend decide autorização; preservar tenant, RBAC, sessões e cache por empresa; verificar Git antes de trabalhar; mudanças incrementais; nenhuma ação automática em produção; nunca registrar credenciais.
@@ -58,7 +58,7 @@ A existência de código ou de um teste não comprova, isoladamente, comportamen
 | Versão atual | V3.5 — CRM — CONCLUÍDA, HOMOLOGADA, VERSIONADA E PUBLICADA |
 | Etapa em planejamento | V3.6 — Acesso, Identidade e Onboarding SaaS; V3.6.1 aprovada e documentada, sem commit |
 | Referência inicial da V3.6.1 | `develop`, HEAD e `origin/develop` local em `80fd3c07f3dd82a14d01f8e3a555eaa156a87e3c`; working tree inicialmente limpo |
-| Próxima etapa oficial | V3.6.2 — Recuperação de Senha e SMTP — PENDENTE |
+| Etapa V3.6.2 — regularização documental | Recuperação de Senha e SMTP — V3.6.2-A **PARCIALMENTE COMPROVADA** (não implantada em produção); migrations/estrutura TESTE comprovadas; concorrência/replay/esgotamento com evidência de teste pendente; homologação manual com evidência documental pendente |
 | Estimativa geral | Aproximadamente 85% propostos para revisão; recalibração de planejamento pelo escopo adicional, sem reduzir entregas históricas nem contabilizar contrato como funcionalidade |
 
 Os relatos abaixo preservam o fechamento técnico de 2026-09-09, anterior à publicação de `ce0ccdd`; não representam pendência atual de versionamento da V3.4.
@@ -1514,13 +1514,26 @@ Subdivisão aprovada pelo responsável em 2026-09-26. A ordem abaixo substitui a
 | Etapa | Status | Entrega e dependência |
 |---|---|---|
 | V3.6.1 — Contrato e Arquitetura | APROVADA, DOCUMENTADA E PUBLICADA (origin/develop) | Precede toda implementação; contrato, invariantes, escopo e critérios de aceite. |
-| V3.6.2 — Recuperação de Senha e SMTP | HOMOLOGADA, INTEGRADA E PUBLICADA (não implantada em produção) | Estabelece recuperação segura e infraestrutura de e-mail; depende da V3.6.1. |
+| V3.6.2 — Recuperação de Senha e SMTP | V3.6.2-A **PARCIALMENTE COMPROVADA** (não implantada em produção) | Estabelece recuperação segura e infraestrutura de e-mail; depende da V3.6.1. Migrations/estrutura PostgreSQL comprovadas em TESTE; concorrência, replay/reutilização de token e esgotamento/limites com evidência de teste pendente; homologação manual informada com evidência documental pendente. |
 | V3.6.3 — Administração e Reset de Senha | CONCLUÍDA E HOMOLOGADA EM TESTE (não implantada em produção) | Reset manual controlado e solicitação por e-mail; reutiliza a infraestrutura segura da V3.6.2. Homologação funcional manual concluída em 15/11/2026, com todos os cenários de acordo com as regras aprovadas. Evidências: implementação backend/frontend, testes unitários (41), controller (aprovados), E2E HTTP (17), integração PostgreSQL real (atomicidade, concorrência, retry, esgotamento, SQL independente), rota mapeada em TESTE desde 05/11/2026. |
 | V3.6.4 — Trial, Expiração e Bloqueio | HOMOLOGADA (não implantada em produção) | Estabelece validade comercial, tratamento do legado, enforcement e regularização administrativa. |
 | V3.6.6-A — Páginas administrativas (`/empresas`, `/modulos`, `/configuracoes`) | CONCLUÍDA E HOMOLOGADA (não implantada em produção) | Completa as rotas administrativas pendentes; depende da V3.6.4 para situação comercial e regularização; subetapa executada antes da V3.6.6. |
 | V3.6.6 — Landing Page, Identidade Visual e UX Pública | CONCLUÍDA E HOMOLOGADA (não implantada em produção) | Consolida experiência pública, metadata, idioma, ícones e CTAs dos fluxos entregues. |
 | V3.6.5 — Cadastro Público e Onboarding | CONCLUÍDA E HOMOLOGADA EM TESTE (não implantada em produção) | Provisionamento transacional e verificação de e-mail; depende da V3.6.4 para ativar onboarding público e reutiliza e-mail. Etapas E1–E8 concluídas: migration `20261114000000_v3_6_5_cadastro_publico` aplicada em TESTE e INTEGRAÇÃO; 14 testes de integração PostgreSQL real aprovados; frontend `/cadastro` e `/cadastro/verificar` implementados. Ressalvas não bloqueantes: SMTP real não exercitado; frontend não validado em navegador; cobertura complementar de retry/rollback pendente; login com credenciais preexistentes não testado diretamente. |
 | V3.6.7 — Homologação Integrada | CONCLUÍDA E HOMOLOGADA EM TESTE (15/11/2026; não implantada em produção) | Regressão integrada e homologação funcional concluídas em TESTE; ressalvas de organização Git registradas para consolidação separada. |
+
+### V3.6.2 — Regularização documental da recuperação de senha
+
+A V3.6.2-A permanece classificada como **PARCIALMENTE COMPROVADA**. A regularização probatória desta etapa é:
+
+- migrations `20261105000000_add_rate_limit_unique` e `20261108000000_b16_pending_password_reset_token`: presentes no Git e aplicadas em `sistema_gestao_teste` em 2026-11-08, confirmadas por consulta READ-ONLY;
+- estrutura PostgreSQL (`PasswordResetToken`, `RateLimit`, índices únicos e constraints de estado): comprovada por catálogo do banco TESTE;
+- testes PostgreSQL reais: 43 testes aprovados em `sistema_gestao_integracao`, com cobertura sobreposta, não suíte dedicada à V3.6.2-A;
+- concorrência, replay/reutilização de token e esgotamento/limites: `IMPLEMENTADO — EVIDÊNCIA DE TESTE PENDENTE`;
+- homologação manual informada pelo responsável: `TESTADO MANUALMENTE — EVIDÊNCIA DOCUMENTAL PENDENTE`. A ausência de evidência automatizada específica não invalida essa homologação informada;
+- SMTP: configuração e teste informados pelo responsável; log automatizado de envio não recuperado nesta auditoria.
+
+Registro detalhado: `/opt/sistema-gestao/recuperacao_consolidacao_v3_6/regularizacao_v362a/`. Este registro não autoriza implantação em produção.
 
 ### Reordenamento oficial da V3.6 (aprovado)
 
